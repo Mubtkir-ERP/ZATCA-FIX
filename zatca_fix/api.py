@@ -130,6 +130,12 @@ def _build_analysis(doc) -> dict:
             "BR-CO-14",
             "BR-CO-15",
             "BR-CO-16",
+            "BR-S-05",
+            "BR-S-06",
+            "BR-KSA-84",
+            "BR-E-05",
+            "BR-E-06",
+            "BR-E-09",
         ],
     }
 
@@ -150,6 +156,12 @@ def get_patch_status():
             "BR-CO-14",
             "BR-CO-15",
             "BR-CO-16",
+            "BR-S-05",
+            "BR-S-06",
+            "BR-KSA-84",
+            "BR-E-05",
+            "BR-E-06",
+            "BR-E-09",
         ],
     }
 

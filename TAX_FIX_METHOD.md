@@ -1,4 +1,4 @@
-# ZATCA Fix Method (v0.2.0)
+# ZATCA Fix Method (v0.3.0)
 
 ## Important
 

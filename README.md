@@ -16,9 +16,14 @@ Safe XML-level compatibility and rounding fixes for Saudi ZATCA Phase 2 e-invoic
 
 <!-- MUBTKIR-UNIFIED-README-END -->
 
-# ZATCA Fix 0.2.0
+# ZATCA Fix 0.3.0
 
 A safe compatibility layer for **RUKN / KSA Compliance** on ERPNext.
+
+## What changed in 0.3.0
+
+- Added safe XML normalization for `BR-S-05`, `BR-S-06`, and `BR-KSA-84` when an invoice has `0.00` VAT but RUKN emitted Standard category `S` with `0%` (converts it to Exempt `E` with `VATEX-SA-30` / `التوريدات العقارية المعفاة من الضريبة`, configurable via `site_config.json` keys `zatca_fix_exemption_code` and `zatca_fix_exemption_reason`), and aligns `0.00` document allowances on active `5%`/`15%` invoices to the active VAT rate.
+- Added safe XML normalization for `BR-E-05`, `BR-E-06`, and `BR-E-09` when an invoice actually carries `5%`/`15%` VAT (`TaxAmount > 0`) while RUKN emitted Exempt category `E` (converts `E` back to `S` and strips exemption reason tags so the XML matches the invoice's actual accounting VAT).
 
 ## What changed in 0.2.0
 
@@ -26,7 +31,7 @@ Older versions of this app attempted to fix ZATCA validation errors by changing 
 
 This version fixes the generated **unsigned UBL XML before RUKN signs it**. It does not modify RUKN source code and it does not change submitted invoice accounting values or GL entries.
 
-## Covered arithmetic validations
+## Covered arithmetic & tax category validations
 
 - `BR-KSA-51` — line amount with VAT = line net + line VAT
 - `BR-KSA-EN16931-07` — net item price = gross item price - price allowance
@@ -35,6 +40,10 @@ This version fixes the generated **unsigned UBL XML before RUKN signs it**. It d
 - `BR-CO-14` — invoice VAT = sum of VAT category VAT amounts
 - `BR-CO-15` — tax inclusive total = tax exclusive total + VAT
 - `BR-CO-16` — payable = tax inclusive - prepaid + payable rounding
+- `BR-S-05` — item VAT category `S` with `0%` when line VAT is `0.00`
+- `BR-S-06` — document allowance VAT category `S` with `0%`
+- `BR-KSA-84` — Standard VAT category `S` rate restricted to `5%` or `15%`
+- `BR-E-05` / `BR-E-06` / `BR-E-09` — Exempt VAT category `E` mismatched with active `5%`/`15%` VAT amounts and rates
 
 ## How it works
 

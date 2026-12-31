@@ -33,10 +33,20 @@ def apply_patches(*args, **kwargs):
             _ORIGINAL_GENERATE_XML = current
 
             def wrapper(data: dict):
-                from zatca_fix.xml_patch import normalize_xml
+                from zatca_fix.xml_patch import (
+                    DEFAULT_EXEMPTION_CODE,
+                    DEFAULT_EXEMPTION_REASON,
+                    normalize_xml,
+                )
 
                 raw_xml = _ORIGINAL_GENERATE_XML(data)
-                normalized_xml, report = normalize_xml(raw_xml)
+                exemption_code = frappe.conf.get("zatca_fix_exemption_code") or DEFAULT_EXEMPTION_CODE
+                exemption_reason = frappe.conf.get("zatca_fix_exemption_reason") or DEFAULT_EXEMPTION_REASON
+                normalized_xml, report = normalize_xml(
+                    raw_xml,
+                    exemption_code=exemption_code,
+                    exemption_reason=exemption_reason,
+                )
 
                 if report.get("warnings"):
                     frappe.logger("zatca_fix").warning(
